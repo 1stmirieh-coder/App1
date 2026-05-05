@@ -1,0 +1,10 @@
+{% extends 'competition/base.html' %}
+{% block content %}
+<h2>Scores</h2>
+<table class="table table-striped bg-white">
+<tr><th>Team</th><th>Category</th><th>Activity</th><th>Assessor</th><th>Points</th><th>Comment</th></tr>
+{% for s in scores %}
+<tr><td>{{ s.team.code }} - {{ s.team.name }}</td><td>{{ s.team.get_category_display }}</td><td>{{ s.activity }}</td><td>{{ s.assessor }}</td><td>{{ s.points }}</td><td>{{ s.comment }}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

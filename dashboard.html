@@ -1,0 +1,21 @@
+{% extends 'competition/base.html' %}
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card p-3"><small>Total Teams</small><h2>{{ team_count }}</h2></div></div>
+  <div class="col-md-4"><div class="card p-3"><small>Scores Submitted</small><h2>{{ score_count }}</h2></div></div>
+  <div class="col-md-4"><div class="card p-3"><small>Active Activities</small><h2>{{ activity_count }}</h2></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-7"><div class="card p-3"><h5>Top Teams</h5>
+    <table class="table table-sm"><tr><th>Rank</th><th>Group</th><th>Team</th><th>Total</th></tr>
+      {% for r in top_teams %}<tr><td>{{ r.rank }}</td><td>{{ r.group }}</td><td>{{ r.team.code }} - {{ r.team.name }}</td><td>{{ r.total }}</td></tr>{% endfor %}
+    </table>
+  </div></div>
+  <div class="col-lg-5"><div class="card p-3"><h5>Latest Scores</h5>
+    <table class="table table-sm"><tr><th>Team</th><th>Activity</th><th>Points</th></tr>
+      {% for s in latest_scores %}<tr><td>{{ s.team.code }}</td><td>{{ s.activity }}</td><td>{{ s.points }}</td></tr>{% endfor %}
+    </table>
+  </div></div>
+</div>
+{% endblock %}

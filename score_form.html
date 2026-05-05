@@ -1,0 +1,13 @@
+{% extends 'competition/base.html' %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+  <div class="card p-4">
+    <h3>Enter Score</h3>
+    <p class="text-muted">Use the team code throughout the competition, for example CB001 or JMB001.</p>
+    <form method="post">{% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-success">Submit Score</button>
+    </form>
+  </div>
+</div></div>
+{% endblock %}
